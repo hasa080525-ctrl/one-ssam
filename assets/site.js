@@ -36,16 +36,20 @@ function submitApplyForm(){
   }
   const grade = document.getElementById('fGrade');
   const subject = document.getElementById('fSubject');
+  const kakao = document.getElementById('fKakao');
   const message = document.getElementById('fMessage');
   const gradeVal = grade ? grade.value : '';
   const subjectVal = subject ? subject.value : '';
+  const kakaoVal = kakao && kakao.value.trim() ? kakao.value.trim() : '';
   const messageVal = message && message.value.trim() ? message.value.trim() : '(없음)';
+  const fullMessage = messageVal + (kakaoVal ? '\n카카오톡 아이디: ' + kakaoVal : '');
   const summary =
     '[원쌤 무료 진단 신청]\n' +
     '학생 이름: ' + name.value.trim() + '\n' +
     '연락처: ' + phone.value.trim() + '\n' +
     (grade ? '학년: ' + gradeVal + '\n' : '') +
     (subject ? '희망 과목: ' + subjectVal + '\n' : '') +
+    (kakaoVal ? '카카오톡 아이디: ' + kakaoVal + '\n' : '') +
     '남기신 말씀: ' + messageVal;
 
   if(window.emailjs){
@@ -54,13 +58,13 @@ function submitApplyForm(){
       phone: phone.value.trim(),
       grade: gradeVal,
       subject: subjectVal,
-      message: '[원쌤] ' + messageVal
+      message: '[원쌤] ' + fullMessage
     }).catch(function(err){ console.error('EmailJS send failed:', err); });
   }
 
   fetch('https://script.google.com/macros/s/AKfycbwOqTTLkqZ_frFyT6N0QcjYZT3jsG0puhq9wRmrQSPxhFgn0fXET3AoGVj4PiHMNHcg/exec', {
     method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ site: '원쌤', name: name.value.trim(), phone: phone.value.trim(), grade: gradeVal, subject: subjectVal, message: messageVal })
+    body: JSON.stringify({ site: '원쌤', name: name.value.trim(), phone: phone.value.trim(), grade: gradeVal, subject: subjectVal, message: fullMessage })
   }).catch(function(err){ console.error('구글시트 전송 실패:', err); });
 
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -131,6 +135,7 @@ function submitHelpForm(){
   const phone = document.getElementById('hPhone');
   const school = document.getElementById('hSchool');
   const address = document.getElementById('hAddress');
+  const kakao = document.getElementById('hKakao');
   const message = document.getElementById('hMessage');
   if(!name.value.trim() || !phone.value.trim() || !school.value.trim() || !address.value.trim()){
     alert('이름, 연락처, 학교, 주소를 입력해주세요.');
@@ -140,9 +145,11 @@ function submitHelpForm(){
     alert('학년을 선택해주세요.');
     return;
   }
+  const kakaoVal = kakao && kakao.value.trim() ? kakao.value.trim() : '';
   const messageVal = (message.value.trim() ? message.value.trim() + '\n' : '') +
     '학교: ' + school.value.trim() + '\n' +
-    '주소: ' + address.value.trim();
+    '주소: ' + address.value.trim() +
+    (kakaoVal ? '\n카카오톡 아이디: ' + kakaoVal : '');
 
   if(window.emailjs){
     emailjs.send('service_ldp43b2', 'template_wnwb8ba', {
