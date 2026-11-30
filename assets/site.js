@@ -29,26 +29,36 @@ document.querySelectorAll('.faq-q').forEach(q => {
 function submitApplyForm(){
   const name = document.getElementById('fName');
   const phone = document.getElementById('fPhone');
+  const school = document.getElementById('fSchool');
   if(!name || !phone) return;
-  if(!name.value.trim() || !phone.value.trim()){
-    alert('학생 이름과 연락처를 입력해주세요.');
+  if(!name.value.trim() || !phone.value.trim() || !school.value.trim()){
+    alert('학생 이름, 연락처, 학교명을 입력해주세요.');
     return;
   }
   const grade = document.getElementById('fGrade');
   const subject = document.getElementById('fSubject');
+  const address = document.getElementById('fAddress');
   const kakao = document.getElementById('fKakao');
   const message = document.getElementById('fMessage');
   const gradeVal = grade ? grade.value : '';
   const subjectVal = subject ? subject.value : '';
+  const schoolVal = school.value.trim();
+  const addressVal = address && address.value.trim() ? address.value.trim() : '';
   const kakaoVal = kakao && kakao.value.trim() ? kakao.value.trim() : '';
   const messageVal = message && message.value.trim() ? message.value.trim() : '(없음)';
-  const fullMessage = messageVal + (kakaoVal ? '\n카카오톡 아이디: ' + kakaoVal : '');
+  const fullMessage =
+    '학교: ' + schoolVal + '\n' +
+    (addressVal ? '주소: ' + addressVal + '\n' : '') +
+    (kakaoVal ? '카카오톡 아이디: ' + kakaoVal + '\n' : '') +
+    '남기신 말씀: ' + messageVal;
   const summary =
     '[원쌤 무료 진단 신청]\n' +
     '학생 이름: ' + name.value.trim() + '\n' +
     '연락처: ' + phone.value.trim() + '\n' +
     (grade ? '학년: ' + gradeVal + '\n' : '') +
     (subject ? '희망 과목: ' + subjectVal + '\n' : '') +
+    '학교: ' + schoolVal + '\n' +
+    (addressVal ? '주소: ' + addressVal + '\n' : '') +
     (kakaoVal ? '카카오톡 아이디: ' + kakaoVal + '\n' : '') +
     '남기신 말씀: ' + messageVal;
 
