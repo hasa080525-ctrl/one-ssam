@@ -26,26 +26,6 @@ document.querySelectorAll('.faq-q').forEach(q => {
   });
 });
 
-document.querySelectorAll('.school-card').forEach(card => {
-  const nameEl = card.querySelector('h3');
-  if(!nameEl) return;
-  const schoolName = nameEl.textContent.trim();
-  card.classList.add('clickable');
-  card.setAttribute('role', 'link');
-  card.setAttribute('tabindex', '0');
-  card.setAttribute('aria-label', schoolName + ' 학교 정보 보기 (새 창)');
-  const schoolId = card.getAttribute('data-school-id');
-  const openSchoolInfo = () => {
-    const url = schoolId
-      ? 'https://edu.naver.com/schools/' + schoolId
-      : 'https://search.naver.com/search.naver?query=' + encodeURIComponent(schoolName + ' 학교정보');
-    window.open(url, '_blank', 'noopener');
-  };
-  card.addEventListener('click', openSchoolInfo);
-  card.addEventListener('keydown', (e) => {
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSchoolInfo(); }
-  });
-});
 
 function submitApplyForm(){
   const name = document.getElementById('fName');
