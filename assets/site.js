@@ -34,8 +34,12 @@ document.querySelectorAll('.school-card').forEach(card => {
   card.setAttribute('role', 'link');
   card.setAttribute('tabindex', '0');
   card.setAttribute('aria-label', schoolName + ' 학교 정보 보기 (새 창)');
+  const schoolId = card.getAttribute('data-school-id');
   const openSchoolInfo = () => {
-    window.open('https://search.naver.com/search.naver?query=' + encodeURIComponent(schoolName + ' 학교정보'), '_blank', 'noopener');
+    const url = schoolId
+      ? 'https://edu.naver.com/schools/' + schoolId
+      : 'https://search.naver.com/search.naver?query=' + encodeURIComponent(schoolName + ' 학교정보');
+    window.open(url, '_blank', 'noopener');
   };
   card.addEventListener('click', openSchoolInfo);
   card.addEventListener('keydown', (e) => {
